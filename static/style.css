@@ -1,0 +1,95 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #222; }
+
+.container { max-width: 1100px; margin: 40px auto; padding: 0 20px 60px; }
+
+/* ── TOP BAR ──────────────────────────────────────── */
+.top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.top-bar h1 { font-size: 1.8rem; color: #1a1a2e; }
+.top-right { display: flex; align-items: center; gap: 20px; }
+
+/* ── PAGE TOGGLE ──────────────────────────────────── */
+.page-toggle { display: flex; background: #e8e8f0; border-radius: 8px; padding: 4px; gap: 4px; }
+.page-btn { padding: 7px 18px; border-radius: 6px; font-size: 0.88rem; font-weight: 600;
+            color: #666; text-decoration: none; transition: all 0.2s; }
+.page-btn.active { background: #4f46e5; color: white; }
+.page-btn:hover:not(.active) { background: #d0d0e0; }
+
+/* ── LANG TOGGLE ──────────────────────────────────── */
+.toggle-wrap { display: flex; align-items: center; gap: 10px; }
+.lang-label { font-size: 0.95rem; font-weight: 700; color: #bbb; transition: color 0.2s; }
+.lang-label.active { color: #4f46e5; }
+.switch { position: relative; display: inline-block; width: 52px; height: 28px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top:0; left:0; right:0; bottom:0;
+          background: #4f46e5; border-radius: 34px; transition: 0.3s; }
+.slider:before { position: absolute; content:""; height:20px; width:20px; left:4px;
+                 bottom:4px; background:white; border-radius:50%; transition:0.3s; }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* ── CARDS ────────────────────────────────────────── */
+.card { background: white; border-radius: 10px; padding: 24px; margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.card h2 { font-size: 1.05rem; margin-bottom: 16px; color: #333;
+           border-left: 4px solid #4f46e5; padding-left: 10px; }
+
+/* ── FORM ELEMENTS ────────────────────────────────── */
+label { display: block; font-size: 0.82rem; color: #555; margin-bottom: 4px; margin-top: 10px; }
+input, textarea { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 6px;
+                  font-size: 0.92rem; font-family: 'Segoe UI', sans-serif; transition: border 0.2s;
+                  background: #fafafa; }
+input:focus, textarea:focus { outline: none; border-color: #4f46e5; background: #fff; }
+textarea { resize: vertical; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.entry-block { border: 1px dashed #ccc; border-radius: 8px; padding: 16px; margin-bottom: 14px; background: #fefefe; }
+
+/* ── BUTTONS ──────────────────────────────────────── */
+.add-btn { margin-top: 8px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 6px;
+           padding: 8px 16px; cursor: pointer; font-size: 0.88rem; transition: background 0.2s; }
+.add-btn:hover { background: #e2e2e2; }
+
+.remove-btn { margin-top: 12px; background: #fff0f0; border: 1px solid #ffcccc;
+              color: #cc0000; border-radius: 6px; padding: 6px 14px;
+              cursor: pointer; font-size: 0.82rem; transition: background 0.2s; }
+.remove-btn:hover { background: #ffe0e0; }
+
+.btn-row { display: flex; gap: 12px; margin-top: 10px; }
+
+.generate-btn { flex: 1; padding: 16px; font-size: 1.05rem; font-weight: bold;
+                border: none; border-radius: 10px; cursor: pointer; transition: background 0.2s; color: white; }
+.generate-btn.docx { background: #4f46e5; }
+.generate-btn.docx:hover { background: #3730a3; }
+.generate-btn.pdf { background: #dc2626; }
+.generate-btn.pdf:hover { background: #b91c1c; }
+
+/* ── LETTER LAYOUT ────────────────────────────────── */
+.letter-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.letter-form-panel {}
+.letter-preview-panel { position: sticky; top: 20px; }
+
+.preview-label { font-size: 0.8rem; font-weight: 600; color: #888; text-transform: uppercase;
+                 letter-spacing: 0.1em; margin-bottom: 8px; }
+
+/* ── LETTER PREVIEW ───────────────────────────────── */
+.letter-preview { background: white; border-radius: 10px; padding: 32px 36px;
+                  box-shadow: 0 2px 12px rgba(0,0,0,0.1); min-height: 600px;
+                  font-family: 'Segoe UI', sans-serif; font-size: 0.82rem; line-height: 1.5; }
+
+.prev-name { font-size: 1.5rem; font-weight: 800; color: #0054A6; margin-bottom: 4px; }
+.prev-hr { height: 2px; background: #0054A6; margin-bottom: 8px; }
+.prev-date { font-size: 0.78rem; color: #888; margin-bottom: 10px; }
+.prev-contacts { margin-bottom: 14px; }
+.prev-contact-line { font-size: 0.78rem; font-weight: 700; color: #222; margin-bottom: 1px; }
+.prev-greeting { font-weight: 700; font-size: 0.88rem; margin-bottom: 10px; }
+.prev-body p { margin-bottom: 8px; font-size: 0.82rem; text-align: justify; }
+.prev-closing { margin-top: 10px; font-size: 0.82rem; }
+.prev-sig { margin-top: 24px; font-weight: 700; color: #0054A6; font-size: 0.88rem; }
+
+/* ── RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .top-bar { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .letter-layout { grid-template-columns: 1fr; }
+  .letter-preview-panel { position: static; }
+}

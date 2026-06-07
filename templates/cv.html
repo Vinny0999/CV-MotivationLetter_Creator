@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CV Creator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="container">
+
+  <div class="top-bar">
+    <h1>📄 CV Creator</h1>
+    <div class="top-right">
+      <div class="page-toggle">
+        <a href="/" class="page-btn active">CV</a>
+        <a href="/letter" class="page-btn">Cover Letter</a>
+      </div>
+      <div class="toggle-wrap">
+        <span class="lang-label active" id="label-en">EN</span>
+        <label class="switch">
+          <input type="checkbox" id="langToggle" onchange="switchLang()" />
+          <span class="slider"></span>
+        </label>
+        <span class="lang-label" id="label-fr">FR</span>
+      </div>
+    </div>
+  </div>
+
+  <form id="cvForm">
+    <input type="hidden" name="lang" id="langField" value="en" />
+
+    <section class="card">
+      <h2 data-en="Personal Info" data-fr="Informations Personnelles">Personal Info</h2>
+      <div class="grid-2">
+        <div><label data-en="Full Name" data-fr="Nom Complet">Full Name</label><input name="name" value="Vinay Kumar" /></div>
+        <div><label>Email</label><input name="email" value="vinaykumar100799@gmail.com" /></div>
+        <div><label data-en="Phone" data-fr="Téléphone">Phone</label><input name="phone" value="+33769877480" /></div>
+        <div><label data-en="Location" data-fr="Localisation">Location</label><input name="location" value="Paris, France" /></div>
+        <div><label data-en="Portfolio URL" data-fr="URL Portfolio">Portfolio URL</label><input name="portfolio" value="https://vinny999.vercel.app" /></div>
+        <div><label>GitHub URL</label><input name="github" value="https://github.com/Vinny0999" /></div>
+        <div><label>LinkedIn URL</label><input name="linkedin" value="linkedin.com/in/vinay-kumar99" /></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Profile / Summary" data-fr="Profil">Profile / Summary</h2>
+      <textarea name="profile" rows="3" id="profile"></textarea>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Professional Experience" data-fr="Expérience Professionnelle">Professional Experience</h2>
+      <div id="experiences"></div>
+      <input type="hidden" name="exp_count" id="exp_count" value="0" />
+      <button type="button" class="add-btn" onclick="addExperience()" data-en="+ Add Experience" data-fr="+ Ajouter une expérience">+ Add Experience</button>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Education" data-fr="Formation">Education</h2>
+      <div id="education"></div>
+      <input type="hidden" name="edu_count" id="edu_count" value="0" />
+      <button type="button" class="add-btn" onclick="addEducation()" data-en="+ Add Education" data-fr="+ Ajouter une formation">+ Add Education</button>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Skills" data-fr="Compétences">Skills</h2>
+      <div id="skills"></div>
+      <input type="hidden" name="skill_count" id="skill_count" value="0" />
+      <button type="button" class="add-btn" onclick="addSkill()" data-en="+ Add Skill Category" data-fr="+ Ajouter une catégorie">+ Add Skill Category</button>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Projects" data-fr="Projets">Projects</h2>
+      <div id="projects"></div>
+      <input type="hidden" name="proj_count" id="proj_count" value="0" />
+      <button type="button" class="add-btn" onclick="addProject()" data-en="+ Add Project" data-fr="+ Ajouter un projet">+ Add Project</button>
+    </section>
+
+    <section class="card">
+      <h2>Certifications</h2>
+      <label data-en="One per line — format: Certificate Name: Issuer" data-fr="Une par ligne — format: Nom: Émetteur">One per line — format: Certificate Name: Issuer</label>
+      <textarea name="certifications" rows="7" id="certifications"></textarea>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Languages" data-fr="Langues">Languages</h2>
+      <input name="languages" id="languages" />
+    </section>
+
+    <div class="btn-row">
+      <button type="button" class="generate-btn docx" onclick="submitForm('/generate_cv_docx')">⬇ Download DOCX</button>
+      <button type="button" class="generate-btn pdf" onclick="submitForm('/generate_cv_pdf')">⬇ Download PDF</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const PREFILL = {
+  en: {
+    profile: `Python developer specialized in generative AI and automation, with experience designing an internal AI hub, deploying enterprise AI tools, and integrating cloud services and databases.`,
+    languages: `English, French`,
+    certifications: `Elements of AI: University of Helsinki\nAI and Career Empowerment: University of Maryland Robert H. Smith School of Business\nJava: HackerRank\nCertificate in Python Programming: Udemy\nFull Stack Web Development: 100xdevs\nData Structures & Algorithms, Level-up for Coding Interviews: Udemy`,
+    experiences: [
+      { title:"AI and Application Development Intern", company:"Suez Consulting", dates:"10/2025 – 04/2026", location:"France",
+        bullets:`Developed a scalable Flask application with a plugin architecture in Python, integrating multiple AI and digital tools to support over 1,200 employees across different business units.\nDesigned and implemented the complete system architecture, including MySQL integration and CI/CD deployment on Microsoft Azure, applying SDLC best practices to ensure reliable deliveries.\nDesigned and deployed more than 4 AI-driven tools for French and international business units, improving automation, decision-making workflows, and reducing up to 80% of manual tasks.\nFine-tuned and trained OpenAI models for integration into internal tools, enabling automation, decision support, and conversational AI features.\nDeveloped internal digital solutions using Microsoft Power Platform (PowerApps, Power Automate), optimizing workflows and reducing up to 85% processing time for certain internal processes.\nLed AI awareness initiatives by creating newsletters and organizing knowledge-sharing sessions to support non-technical stakeholders and accelerate team adoption.` },
+      { title:"Services IT Development Program Senior Associate 1", company:"NTT DATA Services", dates:"05/2022 – 01/2024", location:"Noida, India",
+        bullets:`Collaborated with cross-functional teams to design and deliver scalable server-side and client-side solutions on the ServiceNow platform, applying SDLC best practices.\nDesigned and optimized ServiceNow portals, improving user experience and reducing navigation time for end users.\nDeveloped Interactive Voice Response (IVR) solutions to improve customer interaction workflows and increase response efficiency.\nDeveloped and enhanced front-end components in JavaScript, HTML, and CSS, improving ergonomics, accessibility, and interface performance.\nIntegrated third-party systems with ServiceNow to ensure smooth data flow and reduce manual interventions in business processes.` },
+      { title:"Web Developer Intern", company:"Sach Tech Solutions Pvt. Ltd.", dates:"02/2021 – 07/2021", location:"Chandigarh, India",
+        bullets:`Developed DreamVenture, a Django-based job search platform supporting authentication, job search, and application management.\nImplemented end-to-end features including user profiles and company dashboards to improve usability and platform engagement.\nBuilt responsive and secure web interfaces in HTML, CSS, and JavaScript, ensuring cross-device compatibility.\nManaged database operations with Django ORM and PostgreSQL, optimizing data management and query performance.\nDeployed the application to a production environment, ensuring reliability and a smooth user experience.` }
+    ],
+    education: [
+      { degree:"MSc Specialization in Software Engineering", school:"École Pour l'Informatique et les Techniques Avancées (EPITA)", dates:"02/2024 – 04/2026", location:"Le Kremlin-Bicêtre, Paris, France" },
+      { degree:"B.Tech in Electronics and Communication Engineering", school:"Jawahar Lal Nehru Government Engineering College", dates:"07/2017 – 07/2021", location:"Sundernagar, India" }
+    ],
+    skills: [
+      { category:"Enterprise Platforms", items:"Microsoft Power Platform (PowerApps, Power Automate, Power BI), SharePoint Integration, Microsoft 365" },
+      { category:"AI & Machine Learning", items:"Machine Learning, OpenAI API, Prompt Engineering, LLM Integration, FAISS, RAG, LangChain, Semantic Search, AI Hub" },
+      { category:"Programming Languages", items:"JavaScript, Python, Java" },
+      { category:"Frontend", items:"HTML, React JS, Next JS, Redux, Tailwind CSS, Streamlit, Jinja Templates" },
+      { category:"Backend", items:"Node.js, Flask, Django, REST API Development" },
+      { category:"Databases & Data Engineering", items:"MySQL, MongoDB, SQLite, Pandas, ETL Pipelines, Data Cleaning, Data Validation, JSON Processing, Redis" },
+      { category:"Cloud & DevOps", items:"Microsoft Azure, Azure DevOps, Docker, CI/CD Pipelines, Git, GitHub, Vercel, Netlify, SDLC" }
+    ],
+    projects: [
+      { name:"ContratLens FR - AI Contract Analysis Assistant", desc:"AI application for French contract analysis using Retrieval-Augmented Generation (RAG). Built with React, FastAPI and Ollama, offering semantic search, document parsing, and a source-cited Q&A system. Full pipeline from document ingestion to response generation using local LLMs and embedding vectors." },
+      { name:"Architectural Project Analytics Knowledge Base Search Tool", desc:"Architectural analysis and knowledge base search tool using Python, Streamlit, Plotly, SQLite, FAISS and Sentence Transformers for ETL, visualization, and semantic search." },
+      { name:"Dream Venture - Django Job Platform", desc:"Job search and recruitment platform built with Django, supporting user authentication, job posting, and employer profile management." },
+      { name:"TravelCompanion", desc:"Comprehensive travel application helping users plan and organize trips through itinerary management, location discovery, and travel recommendations." }
+    ]
+  },
+  fr: {
+    profile: `Développeur Python spécialisé en IA générative et automatisation, avec expérience dans la conception d'un hub IA interne, le déploiement d'outils IA en entreprise et l'intégration de services cloud et bases de données.`,
+    languages: `Anglais, Français`,
+    certifications: `Éléments de l'IA: Université d'Helsinki\nIA et Développement de Carrière: Université du Maryland, Robert H. Smith School of Business\nJava: HackerRank\nCertificat en programmation Python: Udemy\nDéveloppement Web Full Stack: 100xdevs\nStructures de données et algorithmes: Udemy`,
+    experiences: [
+      { title:"Stagiaire Développement IA et Applications", company:"Suez Consulting", dates:"10/2025 – 04/2026", location:"France",
+        bullets:`Développement d'une application scalable basée sur Flask avec une architecture plugin en Python, intégrant plusieurs outils IA et digitaux pour accompagner plus de 1 200 collaborateurs.\nConception et mise en œuvre de l'architecture complète du système, incluant l'intégration MySQL et le déploiement CI/CD sur Microsoft Azure, en appliquant les bonnes pratiques du SDLC.\nConception et déploiement de plus de 4 outils pilotés par l'IA pour des business units françaises et internationales, réduisant jusqu'à 80% des tâches manuelles.\nEntraînement et ajustement de modèles OpenAI pour leur intégration dans des outils internes, permettant l'automatisation et des fonctionnalités d'IA conversationnelle.\nDéveloppement de solutions digitales internes avec Microsoft Power Platform (PowerApps, Power Automate), réduisant jusqu'à 85% le temps de traitement de certains processus internes.\nPilotage d'initiatives de sensibilisation à l'IA via la création de newsletters et l'organisation de sessions de partage de connaissances.` },
+      { title:"Senior Associate 1 – Programme Développement IT", company:"NTT DATA Services", dates:"05/2022 – 01/2024", location:"Noida, Inde",
+        bullets:`Collaboration avec des équipes pluridisciplinaires pour concevoir et livrer des solutions scalables sur la plateforme ServiceNow, en appliquant les bonnes pratiques du SDLC.\nConception et optimisation de portails ServiceNow, améliorant l'expérience utilisateur et réduisant le temps de navigation.\nDéveloppement de solutions de réponse vocale interactive (IVR) afin d'améliorer les workflows d'interaction client.\nDéveloppement et amélioration de composants front-end en JavaScript, HTML et CSS.\nIntégration de systèmes tiers avec ServiceNow afin d'assurer une circulation fluide des données.` },
+      { title:"Stagiaire Développeur Web", company:"Sach Tech Solutions Pvt. Ltd.", dates:"02/2021 – 07/2021", location:"Chandigarh, Inde",
+        bullets:`Développement de DreamVenture, une plateforme de recherche d'emploi basée sur Django.\nMise en œuvre de fonctionnalités de bout en bout, incluant les profils utilisateurs et les tableaux de bord entreprise.\nDéveloppement d'interfaces web responsives et sécurisées en HTML, CSS et JavaScript.\nGestion des opérations base de données avec Django ORM et PostgreSQL.\nDéploiement de l'application en environnement de production.` }
+    ],
+    education: [
+      { degree:"Master Spécialisation en Génie Logiciel", school:"École Pour l'Informatique et les Techniques Avancées (EPITA)", dates:"02/2024 – 04/2026", location:"Le Kremlin-Bicêtre, Paris, France" },
+      { degree:"B.Tech en Électronique et Génie des Communications", school:"Jawahar Lal Nehru Government Engineering College", dates:"07/2017 – 07/2021", location:"Sundernagar, Inde" }
+    ],
+    skills: [
+      { category:"Plateformes d'entreprise", items:"Microsoft Power Platform (PowerApps, Power Automate, Power BI), SharePoint, Microsoft 365" },
+      { category:"Intelligence Artificielle & ML", items:"Machine Learning, OpenAI API, Prompt Engineering, LLM Integration, FAISS, RAG, LangChain, Recherche Sémantique" },
+      { category:"Langages de programmation", items:"JavaScript, Python, Java" },
+      { category:"Frontend", items:"HTML, React JS, Next JS, Redux, Tailwind CSS, Streamlit, Templates Jinja" },
+      { category:"Backend", items:"Node.js, Flask, Django, Développement REST API" },
+      { category:"Bases de données & Data Engineering", items:"MySQL, MongoDB, SQLite, Pandas, Pipelines ETL, Nettoyage de données, JSON, Redis" },
+      { category:"Cloud & DevOps", items:"Microsoft Azure, Azure DevOps, Docker, CI/CD, Git, GitHub, Vercel, Netlify, SDLC" }
+    ],
+    projects: [
+      { name:"ContratLens FR - Assistant IA d'Analyse de Contrats", desc:"Application d'IA pour l'analyse de contrats français utilisant la génération augmentée par la recherche (RAG). Développée avec React, FastAPI et Ollama." },
+      { name:"Outil de Recherche dans une Base de Connaissances Architecturales", desc:"Outil d'analyse architecturale utilisant Python, Streamlit, Plotly, SQLite, FAISS et Sentence Transformers pour l'ETL, la visualisation et la recherche sémantique." },
+      { name:"Dream Venture – Plateforme Django", desc:"Plateforme de recherche d'emploi développée avec Django, permettant l'authentification, la publication d'offres et la gestion des profils employeurs." },
+      { name:"TravelCompanion", desc:"Application de voyage complète aidant les utilisateurs à planifier leurs déplacements grâce à la gestion d'itinéraires et des recommandations de voyage." }
+    ]
+  }
+};
+
+let expCount=0, eduCount=0, skillCount=0, projCount=0;
+let currentLang='en';
+
+const T = {
+  en: { jobTitle:'Job Title', company:'Company', dates:'Dates', location:'Location', bullets:'Bullet Points (one per line)', degree:'Degree', school:'School / University', category:'Skill Category', items:'Items (comma-separated)', projName:'Project Name', projDesc:'Description', remove:'✕ Remove' },
+  fr: { jobTitle:'Intitulé du poste', company:'Entreprise', dates:'Dates', location:'Lieu', bullets:'Points clés (un par ligne)', degree:'Diplôme', school:'École / Université', category:'Catégorie', items:'Éléments (séparés par virgules)', projName:'Nom du projet', projDesc:'Description', remove:'✕ Supprimer' }
+};
+function t(k){ return T[currentLang][k]; }
+
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderAll(lang) {
+  const d = PREFILL[lang];
+  document.getElementById('profile').value = d.profile;
+  document.getElementById('certifications').value = d.certifications;
+  document.getElementById('languages').value = d.languages;
+  expCount=0; document.getElementById('experiences').innerHTML='';
+  d.experiences.forEach(e => addExperience(e));
+  eduCount=0; document.getElementById('education').innerHTML='';
+  d.education.forEach(e => addEducation(e));
+  skillCount=0; document.getElementById('skills').innerHTML='';
+  d.skills.forEach(e => addSkill(e));
+  projCount=0; document.getElementById('projects').innerHTML='';
+  d.projects.forEach(e => addProject(e));
+  document.getElementById('exp_count').value=expCount;
+  document.getElementById('edu_count').value=eduCount;
+  document.getElementById('skill_count').value=skillCount;
+  document.getElementById('proj_count').value=projCount;
+}
+
+function switchLang() {
+  currentLang = document.getElementById('langToggle').checked ? 'fr' : 'en';
+  document.getElementById('langField').value = currentLang;
+  document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.getAttribute('data-'+currentLang));
+  document.getElementById('label-en').classList.toggle('active', currentLang==='en');
+  document.getElementById('label-fr').classList.toggle('active', currentLang==='fr');
+  renderAll(currentLang);
+}
+
+function addExperience(p={}) {
+  const i=expCount++; document.getElementById('exp_count').value=expCount;
+  document.getElementById('experiences').insertAdjacentHTML('beforeend',`
+    <div class="entry-block" id="exp-block-${i}">
+      <div class="grid-2">
+        <div><label>${t('jobTitle')}</label><input name="exp_title_${i}" value="${escHtml(p.title||'')}"/></div>
+        <div><label>${t('company')}</label><input name="exp_company_${i}" value="${escHtml(p.company||'')}"/></div>
+        <div><label>${t('dates')}</label><input name="exp_dates_${i}" value="${escHtml(p.dates||'')}"/></div>
+        <div><label>${t('location')}</label><input name="exp_location_${i}" value="${escHtml(p.location||'')}"/></div>
+      </div>
+      <label>${t('bullets')}</label>
+      <textarea name="exp_bullets_${i}" rows="6">${escHtml(p.bullets||'')}</textarea>
+      <button type="button" class="remove-btn" onclick="document.getElementById('exp-block-${i}').remove()">${t('remove')}</button>
+    </div>`);
+}
+
+function addEducation(p={}) {
+  const i=eduCount++; document.getElementById('edu_count').value=eduCount;
+  document.getElementById('education').insertAdjacentHTML('beforeend',`
+    <div class="entry-block" id="edu-block-${i}">
+      <div class="grid-2">
+        <div><label>${t('degree')}</label><input name="edu_degree_${i}" value="${escHtml(p.degree||'')}"/></div>
+        <div><label>${t('school')}</label><input name="edu_school_${i}" value="${escHtml(p.school||'')}"/></div>
+        <div><label>${t('dates')}</label><input name="edu_dates_${i}" value="${escHtml(p.dates||'')}"/></div>
+        <div><label>${t('location')}</label><input name="edu_location_${i}" value="${escHtml(p.location||'')}"/></div>
+      </div>
+      <button type="button" class="remove-btn" onclick="document.getElementById('edu-block-${i}').remove()">${t('remove')}</button>
+    </div>`);
+}
+
+function addSkill(p={}) {
+  const i=skillCount++; document.getElementById('skill_count').value=skillCount;
+  document.getElementById('skills').insertAdjacentHTML('beforeend',`
+    <div class="entry-block" id="skill-block-${i}">
+      <div class="grid-2">
+        <div><label>${t('category')}</label><input name="skill_cat_${i}" value="${escHtml(p.category||'')}"/></div>
+        <div><label>${t('items')}</label><input name="skill_items_${i}" value="${escHtml(p.items||'')}"/></div>
+      </div>
+      <button type="button" class="remove-btn" onclick="document.getElementById('skill-block-${i}').remove()">${t('remove')}</button>
+    </div>`);
+}
+
+function addProject(p={}) {
+  const i=projCount++; document.getElementById('proj_count').value=projCount;
+  document.getElementById('projects').insertAdjacentHTML('beforeend',`
+    <div class="entry-block" id="proj-block-${i}">
+      <label>${t('projName')}</label>
+      <input name="proj_name_${i}" value="${escHtml(p.name||'')}"/>
+      <label>${t('projDesc')}</label>
+      <textarea name="proj_desc_${i}" rows="3">${escHtml(p.desc||'')}</textarea>
+      <button type="button" class="remove-btn" onclick="document.getElementById('proj-block-${i}').remove()">${t('remove')}</button>
+    </div>`);
+}
+
+function submitForm(action) {
+  const form = document.getElementById('cvForm');
+  form.action = action;
+  form.method = 'POST';
+  form.submit();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll('en');
+  document.getElementById('label-en').classList.add('active');
+});
+</script>
+</body>
+</html>

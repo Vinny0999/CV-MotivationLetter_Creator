@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cover Letter Creator</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-bar">
+    <h1>✉️ Cover Letter Creator</h1>
+    <div class="top-right">
+      <div class="page-toggle">
+        <a href="/" class="page-btn">CV</a>
+        <a href="/letter" class="page-btn active">Cover Letter</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE PREVIEW -->
+  <div class="letter-layout">
+
+    <!-- FORM PANEL -->
+    <div class="letter-form-panel">
+      <form id="letterForm">
+
+        <section class="card">
+          <h2>Personal Info</h2>
+          <div class="grid-2">
+            <div><label>Full Name</label><input name="name" id="l_name" value="Vinay Kumar" oninput="updatePreview()"/></div>
+            <div><label>Email</label><input name="email" id="l_email" value="vinaykumar100799@gmail.com" oninput="updatePreview()"/></div>
+            <div><label>Phone</label><input name="phone" id="l_phone" value="+33 769877480" oninput="updatePreview()"/></div>
+            <div><label>Location</label><input name="location" id="l_location" value="Paris, France" oninput="updatePreview()"/></div>
+            <div><label>LinkedIn</label><input name="linkedin" id="l_linkedin" value="linkedin.com/in/vinay-kumar99" oninput="updatePreview()"/></div>
+            <div><label>Date</label><input name="letter_date" id="l_date" value="7 JUNE 2026" oninput="updatePreview()"/></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Letter Content</h2>
+          <label>Greeting</label>
+          <input name="letter_greeting" id="l_greeting" value="Dear Hiring Manager," oninput="updatePreview()"/>
+          <label>Body (separate paragraphs with a blank line)</label>
+          <textarea name="letter_body" id="l_body" rows="16" oninput="updatePreview()"></textarea>
+          <label>Closing</label>
+          <input name="letter_closing" id="l_closing" value="Sincerely," oninput="updatePreview()"/>
+        </section>
+
+        <div class="btn-row">
+          <button type="button" class="generate-btn docx" onclick="submitLetter('/generate_letter_docx')">⬇ Download DOCX</button>
+          <button type="button" class="generate-btn pdf" onclick="submitLetter('/generate_letter_pdf')">⬇ Download PDF</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PREVIEW PANEL -->
+    <div class="letter-preview-panel">
+      <div class="preview-label">Live Preview</div>
+      <div class="letter-preview" id="letterPreview"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const DEFAULT_BODY = `I am writing to apply for the [Position] role at [Company]. As I explored opportunities in [field], one name consistently stood out — [Company]. Your company's reputation for innovation and leadership makes it the perfect place for me to grow as a developer.
+
+Currently pursuing my Master's degree in Software Engineering at EPITA, Paris, I have developed a strong foundation in software development, cloud computing, and modern web technologies.
+
+Prior to my studies, I worked as a Senior Associate at NTT DATA Services, where I collaborated with multi-functional teams to design and develop scalable web applications. I created responsive and user-friendly front-end interfaces using HTML, CSS, JavaScript, and ReactJS, ensuring a seamless experience across devices.
+
+In addition to my professional experience, my internship at Suez Consulting allowed me to design and deploy AI-driven tools for over 1,200 employees, reducing manual tasks by up to 80% and improving automation workflows.
+
+I am particularly drawn to [Company] because of its leading role in [field] and its dedication to innovation. I am confident that my technical expertise and enthusiasm for problem-solving would be an asset to your team.
+
+I would welcome the opportunity to discuss how my experience and education align with your needs. I am available at your convenience and can be reached at vinaykumar100799@gmail.com or +33 769877480.
+
+Thank you for your time and consideration. I look forward to the opportunity to contribute to [Company]'s continued success.`;
+
+function updatePreview() {
+  const name = document.getElementById('l_name').value;
+  const email = document.getElementById('l_email').value;
+  const phone = document.getElementById('l_phone').value;
+  const location = document.getElementById('l_location').value;
+  const linkedin = document.getElementById('l_linkedin').value;
+  const date = document.getElementById('l_date').value;
+  const greeting = document.getElementById('l_greeting').value;
+  const body = document.getElementById('l_body').value;
+  const closing = document.getElementById('l_closing').value;
+
+  const bodyHtml = body.split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p.trim()}</p>`).join('');
+
+  document.getElementById('letterPreview').innerHTML = `
+    <div class="prev-name">${name.toUpperCase()}</div>
+    <div class="prev-hr"></div>
+    <div class="prev-date">${date}</div>
+    <div class="prev-contacts">
+      ${[phone,location,email,linkedin].filter(Boolean).map(l=>`<div class="prev-contact-line"><b>${l}</b></div>`).join('')}
+    </div>
+    <div class="prev-greeting"><b>${greeting}</b></div>
+    <div class="prev-body">${bodyHtml}</div>
+    <div class="prev-closing">${closing}</div>
+    <div class="prev-sig">${name}</div>
+  `;
+}
+
+function submitLetter(action) {
+  const form = document.getElementById('letterForm');
+  form.action = action;
+  form.method = 'POST';
+  form.submit();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('l_body').value = DEFAULT_BODY;
+  updatePreview();
+});
+</script>
+</body>
+</html>
